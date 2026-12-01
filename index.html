@@ -1,0 +1,285 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>gridmaker</title>
+  <link rel="stylesheet" href="/src/style.css" />
+</head>
+<body>
+  <!-- Left: what goes on the page (settings for the selected page type) -->
+  <aside class="panel">
+    <h1>gridmaker</h1>
+
+    <div class="seg page-type" data-key="pageType">
+      <button value="grid">Grid</button><button value="calendar">Calendar</button><button value="colortest">Test</button>
+    </div>
+    <div class="presets-row">
+      <span class="presets-label">Presets</span>
+      <div id="preset-buttons"></div>
+    </div>
+
+    <!-- ========== Colour & scale test ========== -->
+    <section data-show="pageType=colortest">
+      <h2>Colour &amp; scale test</h2>
+      <p class="hint">One sheet to check the printer. Print at <b>Actual size / 100%</b>, then:</p>
+      <ol class="hint steps">
+        <li><b>Rulers:</b> measure them. If 100 mm isn't 100 mm, the printer is scaling the page.</li>
+        <li><b>CMYK Yellow row:</b> if even 50–100% looks weak, the yellow ink is low or blocked.</li>
+        <li><b>RGB vs CMYK rows:</b> if the RGB yellows come out bluer or weaker than the CMYK ones, the RGB-to-ink conversion is losing yellow.</li>
+        <li><b>Presets:</b> note which strength of each tint prints the colour you expect.</li>
+      </ol>
+    </section>
+
+    <!-- ========== Grid page ========== -->
+    <div data-show="pageType=grid">
+      <section>
+        <h2>Grid</h2>
+        <label>Cell size <span class="unit">mm</span>
+          <input type="number" data-key="gridSize" min="0.5" max="50" step="0.5" />
+        </label>
+        <div class="presets" data-preset="gridSize">
+          <button value="3">3</button><button value="4">4</button><button value="5">5</button><button value="10">10</button>
+        </div>
+        <label>Line width <span class="unit">mm</span>
+          <input type="number" data-key="lineWidth" min="0.05" max="2" step="0.05" />
+        </label>
+        <div class="row">
+          <label>Major every <span class="unit">cells, 0 = off</span>
+            <input type="number" data-key="majorEvery" min="0" max="50" step="1" />
+          </label>
+          <label>Major width <span class="unit">mm</span>
+            <input type="number" data-key="majorWidth" min="0.05" max="3" step="0.05" />
+          </label>
+        </div>
+        <h3>Grid covers</h3>
+        <div class="seg" data-key="gridArea">
+          <button value="page">Whole page</button><button value="notebook">Notebook only</button>
+        </div>
+        <label class="check"><input type="checkbox" data-key="alignCut" /> Align cut to fit most whole cells</label>
+      </section>
+      <section>
+        <h2>Colours</h2>
+        <label class="color">Grid <input type="color" data-key="gridColor" /></label>
+        <label class="color">Background <input type="color" data-key="bgColor" /></label>
+        <div class="swatches" data-swatch="bgColor">
+          <button value="none" title="None (no background printed)"></button>
+          <button value="#ffffff" title="White"></button>
+          <button value="#fdfbf4" title="Ivory"></button>
+          <button value="#f8f1df" title="Cream"></button>
+          <button value="#f1e4c8" title="Sepia"></button>
+          <button value="#e6d3b3" title="Kraft"></button>
+          <button value="#f2f2f0" title="Pale grey"></button>
+          <button value="#eef5ec" title="Mint"></button>
+          <button value="#ebf2f8" title="Pale blue"></button>
+          <button value="#faeef0" title="Blush"></button>
+        </div>
+      </section>
+    </div>
+
+    <!-- ========== Calendar page ========== -->
+    <div data-show="pageType=calendar">
+      <section>
+        <h2>Calendar</h2>
+        <label>Month <input type="month" data-key="calMonth" /></label>
+        <h3>Pages</h3>
+        <div class="seg" data-key="calView">
+          <button value="month">Month</button><button value="week">Weeks</button><button value="month+weeks">Both</button>
+        </div>
+        <h3>Direction</h3>
+        <div class="seg" data-key="calTurn">
+          <button value="none" title="Read with the notebook upright">Upright</button>
+          <button value="ccw" title="Read with the notebook turned sideways">Turned</button>
+        </div>
+        <h3>Title position</h3>
+        <div class="seg" data-key="calTitlePos">
+          <button value="top">Top</button><button value="bottom">Bottom</button>
+        </div>
+        <label>Title gap <span class="unit">mm, table edge to title line</span>
+          <input type="number" data-key="calTitleGap" min="2.5" max="15" step="0.5" />
+        </label>
+        <h3>Week starts</h3>
+        <div class="seg" data-key="weekStart">
+          <button value="1">Monday</button><button value="0">Sunday</button>
+        </div>
+      </section>
+
+      <section data-show="calView=month|month+weeks">
+        <h2>Month</h2>
+        <div class="seg" data-key="monthStyle">
+          <button value="grid">Box grid</button><button value="list">Day list</button>
+        </div>
+        <label class="check"><input type="checkbox" data-key="monthTwoSided" /> Split month: front &amp; back</label>
+        <div data-show="monthTwoSided=true;monthStyle=grid">
+          <h3>When split by weeks, cut</h3>
+          <div class="seg" data-key="monthSplitAt">
+            <button value="week" title="Only between weeks, as even as possible">Between weeks</button>
+            <button value="half" title="Exactly half the days each side, even mid-week">Exact half</button>
+          </div>
+          <h3>Box height</h3>
+          <div class="seg" data-key="monthRowFit">
+            <button value="fill" title="Each side stretches its weeks to fill the page">Fill each side</button>
+            <button value="same" title="Same box size front and back; a side with fewer weeks gets an empty row">Same both sides</button>
+          </div>
+        </div>
+        <p class="hint small" data-show="monthTwoSided=true">Print double-sided, flip on long edge. Cut guides go on the front only.</p>
+      </section>
+
+      <section data-show="calView=week|month+weeks">
+        <h2>Weeks</h2>
+        <div class="seg" data-key="weekStyle">
+          <button value="boxes">Day boxes</button><button value="timeline">Timeline</button>
+        </div>
+        <div class="row" data-show="weekStyle=timeline">
+          <label>From <span class="unit">h</span><input type="number" data-key="hourStart" min="0" max="23" step="1" /></label>
+          <label>To <span class="unit">h</span><input type="number" data-key="hourEnd" min="1" max="24" step="1" /></label>
+        </div>
+        <label class="check"><input type="checkbox" data-key="weekNotes" /> Notes box</label>
+      </section>
+
+      <section>
+        <h2>Writing guide in boxes</h2>
+        <div class="seg" data-key="calGuide">
+          <button value="none">None</button><button value="lines">Lines</button><button value="grid">Grid</button>
+        </div>
+        <div data-show="calGuide=lines|grid">
+          <div class="row">
+            <label>Spacing <span class="unit">mm</span><input type="number" data-key="calGuideSpacing" min="1" max="15" step="0.5" /></label>
+            <label>Width <span class="unit">mm</span><input type="number" data-key="calGuideWidth" min="0.05" max="1" step="0.05" /></label>
+          </div>
+          <label class="color">Colour <input type="color" data-key="calGuideColor" /></label>
+        </div>
+      </section>
+
+      <section>
+        <h2>Look</h2>
+        <div class="row">
+          <label class="color">Lines <input type="color" data-key="calLineColor" /></label>
+          <label class="color">Text <input type="color" data-key="calTextColor" /></label>
+        </div>
+        <div class="row">
+          <label>Line width <span class="unit">mm</span><input type="number" data-key="calLineWidth" min="0.05" max="1" step="0.05" /></label>
+          <label>Inset <span class="unit">mm</span><input type="number" data-key="calPadding" min="0" max="15" step="0.5" /></label>
+        </div>
+        <label class="color">Background <input type="color" data-key="calBgColor" /></label>
+        <div class="swatches" data-swatch="calBgColor">
+          <button value="none" title="None (no background printed)"></button>
+          <button value="#ffffff" title="White"></button>
+          <button value="#fdfbf4" title="Ivory"></button>
+          <button value="#f8f1df" title="Cream"></button>
+          <button value="#f1e4c8" title="Sepia"></button>
+          <button value="#e6d3b3" title="Kraft"></button>
+          <button value="#f2f2f0" title="Pale grey"></button>
+          <button value="#eef5ec" title="Mint"></button>
+          <button value="#ebf2f8" title="Pale blue"></button>
+          <button value="#faeef0" title="Blush"></button>
+        </div>
+        <label class="check"><input type="checkbox" data-key="calShadeWeekends" /> Shade weekends</label>
+        <div data-show="calShadeWeekends=true">
+          <label class="color">Weekend shade <input type="color" data-key="calWeekendFill" /></label>
+          <div class="swatches" data-swatch="calWeekendFill">
+            <button value="#f3db5a" title="Butter (picked from test print)"></button>
+            <button value="#cce1c5" title="Sage (picked from test print)"></button>
+            <button value="#cfae5d" title="Sand"></button>
+            <button value="#f3b784" title="Peach"></button>
+            <button value="#abc6e1" title="Sky"></button>
+            <button value="#c3b4db" title="Lavender"></button>
+            <button value="#e4abab" title="Rose"></button>
+            <button value="#babab4" title="Grey"></button>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <div class="panel-footer">
+      <div class="actions">
+        <button id="export" class="primary">Export PDF</button>
+        <button id="reset" title="Reset every setting to its default">Reset</button>
+      </div>
+      <div class="actions">
+        <button id="copy-link" title="Copy a link that restores exactly this setup (also kept in the address bar for bookmarking)">Copy link</button>
+      </div>
+      <div class="actions" id="export-one-row">
+        <button id="export-one">Export only this page</button>
+      </div>
+      <p class="hint small">Print at <b>Actual size / 100%</b>, not "Fit to page", so sizes measure true.</p>
+    </div>
+  </aside>
+
+  <main class="stage">
+    <div class="sheet-wrap"><div class="sheet"><svg id="preview" xmlns="http://www.w3.org/2000/svg"></svg></div></div>
+    <div class="pager" id="pager">
+      <button id="prev" title="Previous page">‹</button>
+      <span id="page-label"></span>
+      <button id="next" title="Next page">›</button>
+    </div>
+    <div id="info" class="info"></div>
+  </main>
+
+  <!-- Right: the sheet and the cut, shared by every page type -->
+  <aside class="panel panel-common">
+    <h1 class="panel-title">Sheet &amp; cut <span>shared by all pages</span></h1>
+
+    <section>
+      <h2>Paper</h2>
+      <div class="seg" data-key="paper">
+        <button value="A5">A5</button><button value="A4">A4</button>
+      </div>
+      <div class="seg" data-key="orientation">
+        <button value="portrait">Portrait</button><button value="landscape">Landscape</button>
+      </div>
+      <label>Margin <span class="unit">mm</span>
+        <input type="number" data-key="margin" min="0" max="30" step="0.5" />
+      </label>
+    </section>
+
+    <section>
+      <h2>Notebook page</h2>
+      <div class="row">
+        <label>Width <span class="unit">mm</span><input type="number" data-key="nbWidth" min="20" max="200" step="0.5" /></label>
+        <label>Height <span class="unit">mm</span><input type="number" data-key="nbHeight" min="20" max="280" step="0.5" /></label>
+      </div>
+      <p class="hint small">Kokuyo sketchbook paper is 91 × 160 mm; 89 × 159 fits after cutting.</p>
+      <h3>Layout</h3>
+      <div class="seg" data-key="layout">
+        <button value="auto">Auto</button><button value="single">Single</button><button value="spread">Spread</button>
+      </div>
+      <label class="check"><input type="checkbox" data-key="showOverlay" /> Show cut overlay (preview only)</label>
+    </section>
+
+    <section>
+      <h2>Cut guide</h2>
+      <div class="seg" data-key="cutStyle">
+        <button value="off">Off</button><button value="ticks">Corners</button><button value="dashed">Dashed</button><button value="dotted">Dotted</button>
+      </div>
+      <div class="row">
+        <label>Width <span class="unit">mm</span>
+          <input type="number" data-key="cutWidth" min="0.1" max="2" step="0.1" />
+        </label>
+        <label class="color">Colour <input type="color" data-key="cutColor" /></label>
+      </div>
+    </section>
+
+    <section>
+      <h2>Rounded corners</h2>
+      <label class="check"><input type="checkbox" data-key="roundCorners" /> Show corner guide</label>
+      <div data-show="roundCorners=true">
+        <label>Radius <span class="unit">mm</span>
+          <input type="number" data-key="cornerRadius" min="0.5" max="40" step="0.5" />
+        </label>
+        <div class="seg" data-key="cornerStyle">
+          <button value="solid">Solid</button><button value="dashed">Dashed</button><button value="dotted">Dotted</button>
+        </div>
+        <div class="row">
+          <label>Width <span class="unit">mm</span>
+            <input type="number" data-key="cornerWidth" min="0.1" max="2" step="0.1" />
+          </label>
+          <label class="color">Colour <input type="color" data-key="cornerColor" /></label>
+        </div>
+      </div>
+    </section>
+  </aside>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>

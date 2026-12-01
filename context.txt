@@ -1,0 +1,33 @@
+I use multipile offline notebooks for tracking, note taking, journaling and such tools
+
+i often want spcific trackers in a fromat and a way that fits my needs, most of the past time i used off the shelf ones i buy from a stationary then adjust it or accomdate my work to fit its format/grid choises ..etc 
+
+but i recently found https://print-a-graph-paper.com/ which lets me customize some graphs with different ways grid sizes, colors lengths ..etc and i printed a few and it worked better than the ones i buy. 
+
+
+Now i am thinking i could just ask claude to build me a minumal version of this that just fits my needs and i can gradually add more prints as i need when i need it. 
+
+this will be fully offline needs to run in my laptop 
+Give me a clean ui with a realtime display of the viw 
+my paper size is A5 or A4 - A5 by default 
+
+my notebook of choice right now is a kokyo sketchbook which has som unusual dimentions 
+so usually i print on the a5 then cut off the remaining to fit 
+
+
+Cover (Outer) Size	165 × 95 × 6 mm	6.5 × 3.7 × 0.2 in
+Paper (Inner) Size	160 × 91 mm	6.3 × 3.6 in
+Grid Size	3 × 3 mm	~0.12 × 0.12 in
+
+
+so you shoiuld have this page size enlyyed ontop of our view to see how much of this a5 paper i will cut. 
+in an a4 situation i might overlay 2 pages next to each other that way i can have a full size "square" that when bent in half will fit inside the notebook as wll. - this is a visual guide to the ui so i can see how the thing will look like.
+
+the output from this is an exported pdf. the pdf needs to be made taking note of margins and the gride siz accuraccy. i.e. if i print it and the grid siz is 0.5 cm i should measure 0.5 cm on the real paper. 
+
+
+for the first feature we want to just print a gridline, with a background color so i want som conrols on the grid size and the colors background and grid. and a way to export this to a pdf for a5 size. 
+
+use whatever external libriaries best at pdf and things. 
+i imagine using javascript nodejs for the ui is reasonable, if that is also the best for the server/pdf gerenration then go for it, otherwise see if go has something better to offer. - technoligy doesn't make a difference use the best available library for tje job. 
+

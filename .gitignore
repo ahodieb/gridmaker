@@ -1,0 +1,5 @@
+node_modules
+dist
+# pins an internal registry; not for this repo
+package-lock.json
+.DS_Store
